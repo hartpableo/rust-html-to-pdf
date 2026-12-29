@@ -1,3 +1,12 @@
+use std::{env, process};
+
 fn main() {
-    println!("Hello, world!");
+    let args: Vec<String> = env::args().collect();
+
+    if args.len() < 2 {
+        println!("Not enough arguments");
+        process::exit(1);
+    }
+
+    
 }
