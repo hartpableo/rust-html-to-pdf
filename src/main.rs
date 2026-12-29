@@ -11,12 +11,13 @@ async fn main() -> Result<(), html2pdf::Error> {
         process::exit(1);
     }
 
-    let html_file: &Path = Path::new(&args[1]);
-
-    if !&html_file.exists() {
-        println!("File not found");
-        process::exit(1);
-    }
+    let html_file = match Path::new(&args[1]).canonicalize() {
+        Ok(path) => path,
+        Err(_) => {
+            println!("File not found");
+            process::exit(1);
+        }
+    };
 
     let output_file = if let Some(custom_file_name) = &args.get(2) {
         custom_file_name.to_string()
