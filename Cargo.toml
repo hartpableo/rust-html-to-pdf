@@ -5,3 +5,4 @@ edition = "2024"
 
 [dependencies]
 html2pdf = "0.10.1"
+tokio = "1.55.1"
